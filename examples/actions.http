@@ -1,0 +1,35 @@
+@base = http://127.0.0.1:19501
+
+GET {{base}}/health
+
+###
+
+GET {{base}}/v1/actions
+
+###
+
+POST {{base}}/v1/actions/stage-facets
+Content-Type: application/json
+
+{
+  "version": "spring",
+  "settings": {
+    "bands": {
+      "frozen": [
+        -25,
+        -18
+      ],
+      "chilled": [
+        0,
+        7
+      ]
+    },
+    "aliases": {
+      "reefer": "chilled"
+    },
+    "markets": [
+      "north",
+      "coast"
+    ]
+  }
+}

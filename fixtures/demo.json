@@ -1,0 +1,339 @@
+[
+  {
+    "action": "stage-facets",
+    "data": {
+      "version": "spring",
+      "settings": {
+        "bands": {
+          "frozen": [
+            -25,
+            -18
+          ],
+          "chilled": [
+            0,
+            7
+          ]
+        },
+        "aliases": {
+          "reefer": "chilled"
+        },
+        "markets": [
+          "north",
+          "coast"
+        ]
+      }
+    },
+    "expect": {
+      "version": "spring"
+    }
+  },
+  {
+    "action": "activate-facets",
+    "data": {
+      "version": "spring",
+      "starts": "2026-10-01"
+    },
+    "expect": {
+      "activation": 1
+    }
+  },
+  {
+    "action": "index-tender",
+    "data": {
+      "key": "SOURCE-71",
+      "revision": 1,
+      "data": {
+        "market": "north",
+        "degrees_low": 0,
+        "degrees_high": 6,
+        "closes": "2026-10-25",
+        "pallets": 15,
+        "commodity": "butter"
+      }
+    },
+    "expect": {
+      "admitted": true
+    }
+  },
+  {
+    "action": "index-tender",
+    "data": {
+      "key": "SOURCE-92",
+      "revision": 1,
+      "data": {
+        "market": "north",
+        "degrees_low": 3,
+        "degrees_high": 6,
+        "closes": "2026-10-25",
+        "pallets": 15,
+        "commodity": "cheese"
+      }
+    },
+    "expect": {
+      "admitted": true
+    }
+  },
+  {
+    "action": "declare-carrier",
+    "data": {
+      "version": 1,
+      "starts": "2026-10-02",
+      "config": {
+        "audited_low": -4,
+        "audited_high": 8,
+        "licensed": true,
+        "slots": 17
+      },
+      "key": "SOURCE-71"
+    },
+    "expect": {
+      "control_version": 1
+    }
+  },
+  {
+    "action": "declare-carrier",
+    "data": {
+      "version": 1,
+      "starts": "2026-10-02",
+      "config": {
+        "audited_low": -4,
+        "audited_high": 8,
+        "licensed": true,
+        "slots": 17
+      },
+      "key": "SOURCE-92"
+    },
+    "expect": {
+      "control_version": 1
+    }
+  },
+  {
+    "action": "search-tenders",
+    "data": {
+      "day": "2026-10-09",
+      "criteria": {
+        "market": "north",
+        "band": "reefer",
+        "pallets": 12
+      }
+    },
+    "expect": {
+      "total": 2,
+      "policy_version": "spring"
+    }
+  },
+  {
+    "action": "search-tenders",
+    "data": {
+      "day": "2026-10-09",
+      "criteria": {
+        "market": "north",
+        "band": "ambient",
+        "pallets": 12
+      }
+    },
+    "error": 422
+  },
+  {
+    "action": "issue-release-proof",
+    "data": {
+      "day": "2026-10-09",
+      "criteria": {
+        "market": "north",
+        "band": "reefer",
+        "pallets": 12
+      },
+      "key": "SOURCE-71",
+      "client": "dispatch",
+      "client_ref": "lookup-931"
+    },
+    "expect": {
+      "status": "issued",
+      "key": "SOURCE-71"
+    }
+  },
+  {
+    "action": "index-tender",
+    "data": {
+      "key": "SOURCE-71",
+      "revision": 2,
+      "data": {
+        "market": "north",
+        "degrees_low": 7,
+        "degrees_high": 0,
+        "closes": "2026-10-25",
+        "pallets": 15,
+        "commodity": "butter"
+      }
+    },
+    "expect": {
+      "admitted": false
+    }
+  },
+  {
+    "action": "get-tender",
+    "data": {
+      "key": "SOURCE-71"
+    },
+    "expect": {
+      "source": {
+        "active": true,
+        "checksum": "301c7cd462bb04dac7ebae13dbfdf3f0b4fe89101c8329a39c9b6783651efe3b",
+        "data": {
+          "market": "north",
+          "degrees_low": 0,
+          "degrees_high": 6,
+          "closes": "2026-10-25",
+          "pallets": 15,
+          "commodity": "butter"
+        },
+        "key": "SOURCE-71",
+        "revision": 1
+      }
+    }
+  },
+  {
+    "action": "stage-facets",
+    "data": {
+      "version": "autumn",
+      "settings": {
+        "bands": {
+          "frozen": [
+            -25,
+            -18
+          ],
+          "cold": [
+            2,
+            6
+          ]
+        },
+        "aliases": {
+          "reefer": "cold"
+        },
+        "markets": [
+          "north",
+          "coast"
+        ]
+      }
+    },
+    "expect": {
+      "version": "autumn"
+    }
+  },
+  {
+    "action": "activate-facets",
+    "data": {
+      "version": "autumn",
+      "starts": "2026-10-12"
+    },
+    "expect": {
+      "activation": 2
+    }
+  },
+  {
+    "action": "search-tenders",
+    "data": {
+      "day": "2026-10-12",
+      "criteria": {
+        "market": "north",
+        "band": "reefer",
+        "pallets": 12
+      }
+    },
+    "expect": {
+      "total": 1,
+      "policy_version": "autumn"
+    }
+  },
+  {
+    "action": "declare-carrier",
+    "data": {
+      "key": "SOURCE-71",
+      "version": 2,
+      "starts": "2026-10-13",
+      "config": {
+        "audited_low": -4,
+        "audited_high": 8,
+        "licensed": true,
+        "slots": 4
+      }
+    },
+    "expect": {
+      "control_version": 2
+    }
+  },
+  {
+    "action": "search-tenders",
+    "data": {
+      "day": "2026-10-13",
+      "criteria": {
+        "market": "north",
+        "band": "reefer",
+        "pallets": 12
+      }
+    },
+    "expect": {
+      "total": 1
+    }
+  },
+  {
+    "action": "activate-facets",
+    "data": {
+      "version": "spring",
+      "starts": "2026-10-14",
+      "reason": "rollback"
+    },
+    "expect": {
+      "activation": 3,
+      "version": "spring"
+    }
+  },
+  {
+    "action": "search-tenders",
+    "data": {
+      "day": "2026-10-14",
+      "criteria": {
+        "market": "north",
+        "band": "reefer",
+        "pallets": 12
+      }
+    },
+    "expect": {
+      "total": 1,
+      "policy_version": "spring"
+    }
+  },
+  {
+    "action": "index-tender",
+    "data": {
+      "key": "SOURCE-92",
+      "revision": 2,
+      "active": false,
+      "data": {}
+    },
+    "expect": {
+      "admitted": true
+    }
+  },
+  {
+    "action": "search-tenders",
+    "data": {
+      "day": "2026-10-14",
+      "criteria": {
+        "market": "north",
+        "band": "reefer",
+        "pallets": 12
+      }
+    },
+    "expect": {
+      "total": 0
+    }
+  },
+  {
+    "action": "release-proof-history",
+    "data": {
+      "client": "dispatch",
+      "day": "2026-10-14"
+    }
+  }
+]

@@ -1,0 +1,112 @@
+{
+  "settings": {
+    "bands": {
+      "frozen": [
+        -25,
+        -18
+      ],
+      "chilled": [
+        0,
+        7
+      ]
+    },
+    "aliases": {
+      "reefer": "chilled"
+    },
+    "markets": [
+      "north",
+      "coast"
+    ]
+  },
+  "next_settings": {
+    "bands": {
+      "frozen": [
+        -25,
+        -18
+      ],
+      "cold": [
+        2,
+        6
+      ]
+    },
+    "aliases": {
+      "reefer": "cold"
+    },
+    "markets": [
+      "north",
+      "coast"
+    ]
+  },
+  "record": {
+    "market": "north",
+    "degrees_low": 0,
+    "degrees_high": 6,
+    "closes": "2026-10-25",
+    "pallets": 15,
+    "commodity": "butter"
+  },
+  "other_record": {
+    "market": "north",
+    "degrees_low": 3,
+    "degrees_high": 6,
+    "closes": "2026-10-25",
+    "pallets": 15,
+    "commodity": "cheese"
+  },
+  "dirty_record": {
+    "market": "north",
+    "degrees_low": 7,
+    "degrees_high": 0,
+    "closes": "2026-10-25",
+    "pallets": 15,
+    "commodity": "butter"
+  },
+  "control": {
+    "audited_low": -4,
+    "audited_high": 8,
+    "licensed": true,
+    "slots": 17
+  },
+  "block": {
+    "audited_low": -4,
+    "audited_high": 8,
+    "licensed": true,
+    "slots": 4
+  },
+  "criteria": {
+    "market": "north",
+    "band": "reefer",
+    "pallets": 12
+  },
+  "query_failure": {
+    "market": "north",
+    "band": "ambient",
+    "pallets": 12
+  },
+  "delivery_option": {},
+  "result_field": "release_proof",
+  "actions": [
+    "stage-facets",
+    "activate-facets",
+    "facet-policy",
+    "facet-timeline",
+    "facet-diff",
+    "index-tender",
+    "get-tender",
+    "tender-revisions",
+    "tender-quarantine",
+    "declare-carrier",
+    "carrier-status",
+    "carrier-history",
+    "carrier-coverage",
+    "search-tenders",
+    "explain-tender",
+    "compare-cutovers",
+    "issue-release-proof",
+    "release-proof-status",
+    "revoke-release-proof",
+    "release-proof-history",
+    "audit-corridor",
+    "facet-counts"
+  ]
+}
