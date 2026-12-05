@@ -7,6 +7,7 @@ def configure(db):
     tenders.configure(db)
     carrier_capacity.configure(db)
     release_proofs.configure(db)
+    tender_search.configure(db)
     tenders.configure_facets(db)
 
 
